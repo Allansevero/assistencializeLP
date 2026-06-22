@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistencialismo | O espaço de trabalho definitivo para Assistentes Virtuais</title>
+    <meta name="description" content="Gerencie contas de WhatsApp e sistemas de múltiplos clientes sem misturar abas. Domine o atendimento em uma só tela.">
+    
+    <!-- CSS Design Tokens & Base Styles -->
+    <style>
+        /* 1. Typography & Font Face Mapping */
+        @font-face {
+            font-family: 'CircularXX TT Medium';
+            src: url('fonts/GNc9P40b4381nIzOrde5Q7Ti3U.woff2') format('woff2');
+            font-display: swap;
+            font-style: normal;
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'CircularXX TT Book';
+            src: url('fonts/Mbh5hf6G9D4fngqt5Wh5xtK7Zk.woff2') format('woff2');
+            font-display: swap;
+            font-style: normal;
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'CircularXX TT Bold';
+            src: url('fonts/MKvefGr4cOY8imXQ9vCpY4vHuUY.woff2') format('woff2');
+            font-display: swap;
+            font-style: normal;
+            font-weight: 700;
+        }
+        @font-face {
+            font-family: 'CircularXX TT Black';
+            src: url('fonts/BDHvXVV6GgmUBCMd2MtpqooAk.woff2') format('woff2');
+            font-style: normal;
+            font-weight: 900;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: url('fonts/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2') format('woff2');
+            font-display: swap;
+            font-style: normal;
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Inter Medium';
+            src: url('fonts/UjlFhCnUjxhNfep4oYBPqnEssyo.woff2') format('woff2');
+            font-display: swap;
+            font-style: normal;
+            font-weight: 500;
+        }
+        @font-face {
+            font-family: 'Inter Semibold';
+            src: url('fonts/yDtI2UI8XcEg1W2je9XPN3Noo.woff2') format('woff2');
+            font-display: swap;
+            font-style: normal;
+            font-weight: 600;
+        }
+        @font-face {
+            font-family: 'Inter Bold';
+            src: url('fonts/syRNPWzAMIrcJ3wIlPIP43KjQs.woff2') format('woff2');
+            font-display: swap;
+            font-style: normal;
+            font-weight: 700;
+        }
+        @font-face {
+            font-family: 'Permanent Marker';
+            src: url('fonts/Fh4uPib9Iyv2ucM6pGQMWimMp004La2Cfw.woff2') format('woff2');
+            font-style: normal;
+            font-weight: 400;
+        }
+
+        /* 2. CSS Custom Properties (Design Tokens) */
+        :root {
+            /* Colors */
+            --color-primary-brand: #066dfe;
+            --color-primary-brand-hover: #0e74e7;
+            --color-canvas-bg: #FAF9F6; /* Calming warm off-white */
+            --color-canvas-secondary: #f7f9fb; /* Soft blue-gray */
+            --color-neutral-dark: #151719; /* High contrast charcoal black */
+            --color-neutral-body: #272a2e; /* Slate body text */
+            --color-neutral-muted: #898d91;
+            --color-neutral-border: #e4e7e9;
+            --color-white: #ffffff;
+            
+            /* Badges & Alert states */
+            --color-success-bg: #e7f6e0;
+            --color-success-text: #3f8049;
+            --color-warning-bg: #ffe9c1;
+            --color-warning-text: #cf5d1d;
+            --color-error-bg: #f9ebeb;
+            --color-error-text: #d43f3f;
+
+            /* Spacing Tokens */
+            --spacing-xxs: 8px;
+            --spacing-xs: 12px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 48px;
+            --spacing-xl: 80px;
+            --spacing-xxl: 140px;
+
+            /* Typography */
+            --font-headings: 'CircularXX TT Bold', 'CircularXX TT Medium', sans-serif;
+            --font-body: 'Inter', sans-serif;
+
+            /* Borders & Shadows */
+            --radius-small: 8px;
+            --radius-medium: 12px;
+            --radius-large: 16px;
+            --radius-pill: 999px;
+            --shadow-subtle: 0 10px 20px rgba(0, 0, 0, 0.04);
+            --shadow-deep: 0px 4px 12px rgba(3, 7, 18, 0.05);
+
+            /* Animations & Easing */
+            --easing-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+            --transition-quick: 0.2s var(--easing-smooth);
+            --transition-normal: 0.4s var(--easing-smooth);
+        }
+
+        /* 3. Base Elements Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--color-canvas-bg);
+            color: var(--color-neutral-body);
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-headings);
+            color: var(--color-neutral-dark);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            font-family: var(--font-body);
+            font-weight: 400;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-quick);
+        }
+
+        /* 4. Global Classes */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: var(--radius-pill);
+            font-family: 'Inter Semibold', sans-serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform var(--transition-quick), background-color var(--transition-quick);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary-brand);
+            color: var(--color-white);
+            border: none;
+            box-shadow: 0 4px 14px rgba(6, 109, 254, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-brand-hover);
+            transform: scale(1.03);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-white);
+            color: var(--color-neutral-dark);
+            border: 1px solid var(--color-neutral-border);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-canvas-secondary);
+            transform: scale(1.03);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 13px;
+            font-family: 'Inter Semibold', sans-serif;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .badge-success {
+            background-color: var(--color-success-bg);
+            color: var(--color-success-text);
+        }
+
+        .badge-warning {
+            background-color: var(--color-warning-bg);
+            color: var(--color-warning-text);
+        }
+
+        /* 5. Navigation Bar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(250, 249, 246, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-neutral-border);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.01);
+            transition: var(--transition-quick);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'CircularXX TT Bold', sans-serif;
+            font-size: 20px;
+            color: var(--color-neutral-dark);
+        }
+
+        .logo svg {
+            width: 26px;
+            height: 26px;
+            fill: var(--color-primary-brand);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            list-style: none;
+        }
+
+        .nav-menu a {
+            font-family: 'Inter Medium', sans-serif;
+            font-size: 14px;
+            color: var(--color-neutral-body);
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-primary-brand);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        /* 6. Hero Section */
+        .hero {
+            padding: var(--spacing-xl) 0 var(--spacing-xxl);
+            background: linear-gradient(180deg, #fef5e4 0%, var(--color-canvas-bg) 60%);
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-headline {
+            font-size: 54px;
+            max-width: 850px;
+            margin: 0 auto var(--spacing-md);
+            letter-spacing: -0.03em;
+            color: var(--color-neutral-dark);
+        }
+
+        .hero-subheadline {
+            font-size: 19px;
+            max-width: 680px;
+            margin: 0 auto var(--spacing-lg);
+            color: var(--color-neutral-body);
+            line-height: 1.5;
+        }
+
+        .hero-actions {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .hero-visual-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            background-color: var(--color-white);
+            border-radius: var(--radius-large);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06), 0px 0px 0px 1px rgba(0, 0, 0, 0.04);
+            padding: var(--spacing-xxs);
+            overflow: hidden;
+        }
+
+        .hero-visual-wrapper img {
+            width: 100%;
+            height: auto;
+            border-radius: calc(var(--radius-large) - 4px);
+            display: block;
+            transition: var(--transition-normal);
+        }
+
+        /* Interactive motion wrapper overlay */
+        .hero-motion-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(6, 109, 254, 0.02);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-quick);
+        }
+
+        .hero-motion-overlay:hover {
+            background: rgba(6, 109, 254, 0.05);
+        }
+
+        .play-btn {
+            background-color: var(--color-white);
+            border-radius: 50%;
+            width: 76px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform var(--transition-quick);
+        }
+
+        .hero-visual-wrapper:hover .play-btn {
+            transform: scale(1.1);
+        }
+
+        .play-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--color-primary-brand);
+            transform: translateX(2px);
+        }
+
+        /* Hand drawn marker accent */
+        .marker-text {
+            font-family: 'Permanent Marker', sans-serif;
+            font-size: 20px;
+            color: var(--color-error-text);
+            position: absolute;
+            top: -20px;
+            right: 40px;
+            transform: rotate(6deg);
+        }
+
+        /* 7. Problem Section (The Chaos) */
+        .problem {
+            padding: var(--spacing-xxl) 0;
+            background-color: var(--color-white);
+            text-align: center;
+            border-top: 1px solid var(--color-neutral-border);
+            border-bottom: 1px solid var(--color-neutral-border);
+        }
+
+        .problem-headline {
+            font-size: 40px;
+            max-width: 680px;
+            margin: 0 auto var(--spacing-md);
+        }
+
+        .problem-body {
+            font-size: 18px;
+            max-width: 720px;
+            margin: 0 auto;
+            color: var(--color-neutral-body);
+            line-height: 1.6;
+        }
+
+        /* 8. Interactive Features (Z-Pattern Layout) */
+        .features {
+            padding: var(--spacing-xxl) 0;
+            background-color: var(--color-canvas-secondary);
+        }
+
+        .feature-block {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            align-items: center;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        .feature-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-block.reversed {
+            grid-template-columns: 1.1fr 1fr;
+        }
+
+        .feature-block.reversed .feature-info {
+            grid-column: 2;
+        }
+
+        .feature-block.reversed .feature-visual {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .feature-info {
+            padding: var(--spacing-sm) 0;
+        }
+
+        .feature-title {
+            font-size: 32px;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-neutral-dark);
+        }
+
+        .feature-desc {
+            font-size: 17px;
+            color: var(--color-neutral-body);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .feature-visual {
+            background-color: var(--color-white);
+            border-radius: var(--radius-large);
+            padding: var(--spacing-xxs);
+            box-shadow: var(--shadow-subtle);
+            border: 1px solid var(--color-neutral-border);
+            overflow: hidden;
+            transition: transform var(--transition-normal);
+        }
+
+        .feature-visual img {
+            width: 100%;
+            height: auto;
+            border-radius: calc(var(--radius-large) - 4px);
+            display: block;
+        }
+
+        .feature-visual:hover {
+            transform: translateY(-4px);
+        }
+
+        /* 9. Benefits Section (Grid Layout) */
+        .benefits {
+            padding: var(--spacing-xxl) 0;
+            background-color: var(--color-white);
+        }
+
+        .benefits-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-md);
+        }
+
+        .benefit-card {
+            background-color: var(--color-canvas-secondary);
+            border: 1px solid var(--color-neutral-border);
+            border-radius: var(--radius-large);
+            padding: var(--spacing-md);
+            transition: transform var(--transition-quick), box-shadow var(--transition-quick);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-subtle);
+            background-color: var(--color-white);
+        }
+
+        .benefit-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-small);
+            background-color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-md);
+            box-shadow: var(--shadow-deep);
+            color: var(--color-primary-brand);
+        }
+
+        .benefit-icon-wrapper svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .benefit-card-title {
+            font-size: 20px;
+            margin-bottom: var(--spacing-xxs);
+            color: var(--color-neutral-dark);
+        }
+
+        .benefit-card-desc {
+            font-size: 15px;
+            color: var(--color-neutral-body);
+            line-height: 1.5;
+        }
+
+        /* 10. Social Proof Section */
+        .testimonials {
+            padding: var(--spacing-xxl) 0;
+            background-color: var(--color-canvas-bg);
+            border-top: 1px solid var(--color-neutral-border);
+        }
+
+        .testimonials-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: var(--spacing-xxl);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-md);
+        }
+
+        .testimonial-card {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-neutral-border);
+            border-radius: var(--radius-large);
+            padding: var(--spacing-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01);
+            transition: transform var(--transition-quick);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .testimonial-quote {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-neutral-body);
+            margin-bottom: var(--spacing-md);
+            position: relative;
+        }
+
+        .testimonial-quote::before {
+            content: "“";
+            font-family: 'CircularXX TT Bold', sans-serif;
+            font-size: 50px;
+            color: var(--color-primary-brand);
+            opacity: 0.15;
+            position: absolute;
+            top: -24px;
+            left: -10px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid var(--color-neutral-border);
+            padding-top: var(--spacing-sm);
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: var(--color-canvas-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'CircularXX TT Bold', sans-serif;
+            color: var(--color-primary-brand);
+            font-size: 16px;
+            border: 2px solid var(--color-neutral-border);
+        }
+
+        .author-details h4 {
+            font-family: 'Inter Bold', sans-serif;
+            font-size: 14px;
+            color: var(--color-neutral-dark);
+        }
+
+        .author-details p {
+            font-size: 13px;
+            color: var(--color-neutral-muted);
+        }
+
+        /* 11. Final CTA Section */
+        .cta-section {
+            padding: var(--spacing-xxl) 0;
+            background: linear-gradient(180deg, var(--color-canvas-bg) 0%, #edf6ff 100%);
+            text-align: center;
+            border-top: 1px solid var(--color-neutral-border);
+        }
+
+        .cta-headline {
+            font-size: 44px;
+            max-width: 780px;
+            margin: 0 auto var(--spacing-md);
+        }
+
+        .cta-subheadline {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto var(--spacing-lg);
+            color: var(--color-neutral-body);
+        }
+
+        /* 12. Footer */
+        footer {
+            padding: var(--spacing-lg) 0;
+            background-color: var(--color-neutral-dark);
+            color: var(--color-white);
+            font-size: 14px;
+            border-top: 1px solid #ffffff14;
+        }
+
+        .footer-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            font-family: 'CircularXX TT Bold', sans-serif;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-logo svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--color-white);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: var(--spacing-md);
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #ffffffb3;
+            transition: var(--transition-quick);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-white);
+        }
+
+        /* 13. Responsive Breakpoints */
+        @media (max-width: 991px) {
+            .nav-menu {
+                display: none;
+            }
+            .hero-headline {
+                font-size: 40px;
+            }
+            .feature-block, .feature-block.reversed {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+            .feature-block.reversed .feature-info {
+                grid-column: 1;
+            }
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-wrapper {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                text-align: center;
+            }
+            .btn {
+                width: 100%;
+                margin-bottom: var(--spacing-xxs);
+            }
+            .nav-cta {
+                width: 100%;
+                justify-content: center;
+            }
+            .logo {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation Menu -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                </svg>
+                <span>Assistencialismo</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#como-funciona">Como Funciona</a></li>
+                <li><a href="#beneficios">Benefícios</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#assinar" class="btn btn-secondary" style="padding: 10px 20px; font-size: 13px;">Entrar</a>
+                <a href="#assinar" class="btn btn-primary" style="padding: 10px 20px; font-size: 13px;">Começar Agora</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge badge-success">Novo Lançamento</div>
+            <h1 class="hero-headline">Domine o Atendimento de Múltiplos Clientes em Uma Só Tela.</h1>
+            <p class="hero-subheadline">O Assistencialismo é o espaço de trabalho definitivo para Assistentes Virtuais. Gerencie contas de WhatsApp e sistemas sem misturar abas, ganhe agilidade e tenha paz de espírito.</p>
+            <div class="hero-actions">
+                <a href="#assinar" class="btn btn-primary">Começar a Usar Agora</a>
+            </div>
+            
+            <div class="hero-visual-wrapper">
+                <img src="images/hero_mockup.png" alt="Painel do Assistencialismo mostrando ambiente integrado para múltiplos clientes">
+                <div class="hero-motion-overlay">
+                    <div class="play-btn">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="marker-text">100% Organizado</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section (The Chaos) -->
+    <section class="problem">
+        <div class="container">
+            <h2 class="problem-headline">A sua rotina atual está limitando os seus ganhos?</h2>
+            <p class="problem-body">Trabalhar com vários clientes não deveria significar ter 5 perfis de navegadores abertos, contas deslogando sozinhas, ou o risco de mandar mensagens erradas. Essa desorganização drena sua energia e impede novos contratos.</p>
+        </div>
+    </section>
+
+    <!-- Interactive Features Section (Z-Pattern) -->
+    <section id="como-funciona" class="features">
+        <div class="container">
+            
+            <!-- Feature 1 -->
+            <div class="feature-block">
+                <div class="feature-info">
+                    <div class="badge badge-warning" style="background-color: #f7dea3; color: #cf5d1d;">Agilidade</div>
+                    <h3 class="feature-title">Alternância Instantânea (Barra Lateral)</h3>
+                    <p class="feature-desc">Alterne entre perfis de clientes instantaneamente com um clique na barra lateral esquerda. O sistema muda o contexto imediatamente, permitindo que você navegue de forma ultra rápida sem misturar histórico ou arquivos.</p>
+                    <a href="#assinar" class="btn btn-secondary" style="padding: 10px 20px; font-size: 13px;">Ver demonstração</a>
+                </div>
+                <div class="feature-visual">
+                    <img src="images/feature_sidebar.png" alt="Barra lateral do Assistencialismo ilustrando troca instantânea de cliente">
+                </div>
+            </div>
+
+            <!-- Feature 2 (Reversed) -->
+            <div class="feature-block reversed">
+                <div class="feature-info">
+                    <div class="badge badge-success">Segurança</div>
+                    <h3 class="feature-title">WhatsApp Fixo e Focado</h3>
+                    <p class="feature-desc">Esqueça o caos de abrir múltiplas abas do WhatsApp Web. No Assistencialismo, cada cliente tem um painel dedicado e fixado. Você atende todo mundo de forma focada, visualizando notificações claras por cliente sem riscos de enganos.</p>
+                    <a href="#assinar" class="btn btn-secondary" style="padding: 10px 20px; font-size: 13px;">Conhecer Workspace</a>
+                </div>
+                <div class="feature-visual">
+                    <img src="images/feature_whatsapp.png" alt="Workspace do WhatsApp integrado e focado para cada cliente">
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-block">
+                <div class="feature-info">
+                    <div class="badge badge-success" style="background-color: #edf6ff; color: var(--color-primary-brand);">Sandbox Isolado</div>
+                    <h3 class="feature-title">Abas Isoladas (Cabeçalho)</h3>
+                    <p class="feature-desc">Cada aba do cabeçalho opera em sandbox exclusivo. Isso significa que você pode fazer login no mesmo sistema (CRM, Financeiro, Trello) com as contas de clientes diferentes ao mesmo tempo, sem que uma deslogue a outra.</p>
+                    <a href="#assinar" class="btn btn-secondary" style="padding: 10px 20px; font-size: 13px;">Explorar Tecnologia</a>
+                </div>
+                <div class="feature-visual">
+                    <img src="images/feature_tabs.png" alt="Estrutura de abas isoladas em sandbox no cabeçalho do app">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Benefits Section (Grid Layout) -->
+    <section id="beneficios" class="benefits">
+        <div class="container">
+            <h2 class="benefits-title">Por que o Assistencialismo vai transformar a sua carreira?</h2>
+            
+            <div class="benefits-grid">
+                
+                <!-- Card 1 -->
+                <div class="benefit-card">
+                    <div class="benefit-icon-wrapper">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-card-title">Mais Agilidade</h3>
+                    <p class="benefit-card-desc">Economize horas perdidas procurando abas abertas no seu navegador antigo. Tudo está a um clique de distância.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="benefit-card">
+                    <div class="benefit-icon-wrapper" style="color: var(--color-success-text);">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-card-title">Risco Zero</h3>
+                    <p class="benefit-card-desc">O isolamento completo em sandbox garante que seu atendimento a múltiplos clientes seja totalmente livre de erros.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="benefit-card">
+                    <div class="benefit-icon-wrapper" style="color: var(--color-warning-text);">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6.18-6.18 4 4L20 9.41 22.29 11.7 22 6z"/>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-card-title">Escalabilidade</h3>
+                    <p class="benefit-card-desc">Liberte mais tempo livre na sua agenda profissional para prospectar e fechar contratos com novos clientes.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="benefit-card">
+                    <div class="benefit-icon-wrapper" style="color: var(--color-error-text);">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.25z"/>
+                        </svg>
+                    </div>
+                    <h3 class="benefit-card-title">Foco Extremo</h3>
+                    <p class="benefit-card-desc">Uma interface limpa e organizada que exibe apenas o que é essencial para o trabalho no momento.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof (Testimonials) Section -->
+    <section id="depoimentos" class="testimonials">
+        <div class="container">
+            <h2 class="testimonials-title">O que as especialistas estão dizendo</h2>
+            
+            <div class="testimonials-grid">
+                
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">Antes do Assistencialismo, gerenciar 4 clientes era um pesadelo de abas deslogando toda hora. Agora, tudo roda perfeitamente em uma tela. Minha produtividade dobrou!</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">AS</div>
+                        <div class="author-details">
+                            <h4>Ana Souza</h4>
+                            <p>Assistente Virtual Sênior</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">O risco de enviar mensagem errada para cliente acabou. O isolamento de abas me deu uma paz de espírito indescritível. Recomendo para todas as minhas mentoradas.</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">MC</div>
+                        <div class="author-details">
+                            <h4>Mariana Costa</h4>
+                            <p>Especialista em Suporte & Mentora</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-quote">Consegui fechar com mais dois clientes porque sobrou tempo na minha rotina. O fluxo de trabalho ficou profissional de verdade.</p>
+                    <div class="testimonial-author">
+                        <div class="avatar">LS</div>
+                        <div class="author-details">
+                            <h4>Letícia Santos</h4>
+                            <p>Assistente Executiva Remota</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action Section -->
+    <section id="assinar" class="cta-section">
+        <div class="container">
+            <h2 class="cta-headline">Pronta para profissionalizar seu atendimento e dobrar sua capacidade?</h2>
+            <p class="cta-subheadline">Assuma o controle da sua rotina e prepare-se para crescer.</p>
+            <a href="#comecar" class="btn btn-primary" style="padding: 16px 36px; font-size: 16px;">Assinar o Assistencialismo Agora</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-wrapper">
+            <div class="footer-logo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                </svg>
+                <span>Assistencialismo</span>
+            </div>
+            <p>&copy; 2026 Assistencialismo. Todos os direitos reservados. Feito para Assistentes Virtuais de Sucesso.</p>
+            <ul class="footer-links">
+                <li><a href="#termos">Termos</a></li>
+                <li><a href="#privacidade">Privacidade</a></li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+</html>

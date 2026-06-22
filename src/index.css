@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 1. Typography & Font Face Mapping from public folder */
+@font-face {
+    font-family: 'CircularXX TT Medium';
+    src: url('/fonts/GNc9P40b4381nIzOrde5Q7Ti3U.woff2') format('woff2');
+    font-display: swap;
+    font-style: normal;
+    font-weight: 500;
+}
+@font-face {
+    font-family: 'CircularXX TT Book';
+    src: url('/fonts/Mbh5hf6G9D4fngqt5Wh5xtK7Zk.woff2') format('woff2');
+    font-display: swap;
+    font-style: normal;
+    font-weight: 400;
+}
+@font-face {
+    font-family: 'CircularXX TT Bold';
+    src: url('/fonts/MKvefGr4cOY8imXQ9vCpY4vHuUY.woff2') format('woff2');
+    font-display: swap;
+    font-style: normal;
+    font-weight: 700;
+}
+@font-face {
+    font-family: 'CircularXX TT Black';
+    src: url('/fonts/BDHvXVV6GgmUBCMd2MtpqooAk.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 900;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2') format('woff2');
+    font-display: swap;
+    font-style: normal;
+    font-weight: 400;
+}
+@font-face {
+    font-family: 'Inter Medium';
+    src: url('/fonts/UjlFhCnUjxhNfep4oYBPqnEssyo.woff2') format('woff2');
+    font-display: swap;
+    font-style: normal;
+    font-weight: 500;
+}
+@font-face {
+    font-family: 'Inter Semibold';
+    src: url('/fonts/yDtI2UI8XcEg1W2je9XPN3Noo.woff2') format('woff2');
+    font-display: swap;
+    font-style: normal;
+    font-weight: 600;
+}
+@font-face {
+    font-family: 'Inter Bold';
+    src: url('/fonts/syRNPWzAMIrcJ3wIlPIP43KjQs.woff2') format('woff2');
+    font-display: swap;
+    font-style: normal;
+    font-weight: 700;
+}
+@font-face {
+    font-family: 'Permanent Marker';
+    src: url('/fonts/Fh4uPib9Iyv2ucM6pGQMWimMp004La2Cfw.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+}
+
+/* 2. Custom Base Styles */
+:root {
+    --color-primary-brand: #066dfe;
+    --color-primary-brand-hover: #0e74e7;
+    --color-canvas-bg: #FAF9F6;
+    --color-canvas-secondary: #f7f9fb;
+    --color-neutral-dark: #151719;
+    --color-neutral-body: #272a2e;
+    --color-neutral-muted: #898d91;
+    --color-neutral-border: #e4e7e9;
+    --color-white: #ffffff;
+    
+    --easing-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-quick: 0.2s var(--easing-smooth);
+    --transition-normal: 0.4s var(--easing-smooth);
+}
+
+body {
+    background-color: var(--color-canvas-bg);
+    color: var(--color-neutral-body);
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'CircularXX TT Bold', 'CircularXX TT Medium', sans-serif;
+    color: var(--color-neutral-dark);
+    letter-spacing: -0.02em;
+}
+
+/* Custom transitions and overlays */
+.hero-motion-overlay {
+    transition: var(--transition-quick);
+}
+
+.hero-visual-wrapper:hover .play-btn {
+    transform: scale(1.1);
+}
